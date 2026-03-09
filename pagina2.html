@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — GPU Wars</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .sobre-container {
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 50px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .sobre-container h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      color: var(--amarelo);
+      text-align: center;
+    }
+
+    .sobre-card {
+      background: #1a3050;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .sobre-card h2 {
+      font-family: 'Fredoka One', cursive;
+      color: var(--amarelo);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .sobre-card p {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .sobre-card p + p {
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a class="logo" href="./index.html">Deep Learning e GPU</a>
+      <ul class="nav-list">
+        <li><a href="./index.html">Início</a></li>
+        <li><a href="./pagina2.html">Sobre</a></li>
+        <li><a href="./pagina3.html">Regras do jogo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="sobre-container">
+
+    <h1>⚡ Sobre o Projeto</h1>
+
+    <div class="sobre-card">
+      <h2>🎓 Quem somos</h2>
+      <p>
+        Somos estudantes de Ciência de Dados e IA na UFPB. Este projeto foi desenvolvido para a disciplina de
+        <strong style="color:#fff">Introdução à Computação</strong>, ministrada pela professora
+        <strong style="color:#fff">Thaís Gaudêncio</strong>.
+      </p>
+      <p>
+        O GPU Wars é um jogo de tabuleiro educativo criado para tornar o aprendizado de conceitos de
+        Deep Learning e GPUs mais divertido e interativo.
+      </p>
+    </div>
+
+    <div class="sobre-card">
+      <h2>🧠 O que é Deep Learning?</h2>
+      <p>
+        Deep Learning é uma subárea da Inteligência Artificial que usa redes neurais artificiais com muitas
+        camadas para aprender padrões a partir de grandes volumes de dados. Diferente de programas tradicionais,
+        no Deep Learning você mostra exemplos e a rede aprende sozinha.
+      </p>
+      <p>
+        É assim que funcionam reconhecimento de voz, tradução automática, carros autônomos e geração de imagens por IA.
+      </p>
+    </div>
+
+    <div class="sobre-card">
+      <h2>💻 O papel da GPU</h2>
+      <p>
+        GPU significa <strong style="color:#fff">Graphics Processing Unit</strong>. Originalmente criada para
+        renderizar gráficos em jogos, hoje é o principal hardware usado para treinar modelos de Deep Learning.
+      </p>
+      <p>
+        Enquanto uma CPU tem poucos núcleos poderosos, uma GPU pode ter <strong style="color:#fff">milhares de
+        núcleos menores</strong> trabalhando em paralelo — perfeito para os cálculos repetitivos do treinamento
+        de redes neurais.
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>

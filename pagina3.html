@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regras — GPU Wars</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .regras-container {
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 50px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .regras-container h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      color: var(--amarelo);
+      text-align: center;
+    }
+
+    .regra-card {
+      background: #1a3050;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .regra-numero {
+      background: var(--amarelo);
+      color: #333;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .regra-conteudo h2 {
+      font-family: 'Fredoka One', cursive;
+      color: var(--amarelo);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .regra-conteudo p {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .destaque {
+      color: #fff;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a class="logo" href="./index.html">Deep Learning e GPU</a>
+      <ul class="nav-list">
+        <li><a href="./index.html">Início</a></li>
+        <li><a href="./pagina2.html">Sobre</a></li>
+        <li><a href="./pagina3.html">Regras do jogo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="regras-container">
+
+    <h1>📋 Regras do Jogo</h1>
+
+    <div class="regra-card">
+      <div class="regra-numero">1</div>
+      <div class="regra-conteudo">
+        <h2>👥 Jogadores</h2>
+        <p>O jogo é para <span class="destaque">2 participantes</span>. Cada um escolhe sua peça e se posiciona na casa de Partida. O primeiro a jogar é decidido por quem tirar o maior número no dado.</p>
+      </div>
+    </div>
+
+    <div class="regra-card">
+      <div class="regra-numero">2</div>
+      <div class="regra-conteudo">
+        <h2>🎲 Como jogar</h2>
+        <p>Na sua vez, clique em <span class="destaque">Rolar Dado</span>. O número sorteado indica quantas casas você avança no tabuleiro. Os jogadores se alternam a cada rodada.</p>
+      </div>
+    </div>
+
+    <div class="regra-card">
+      <div class="regra-numero">3</div>
+      <div class="regra-conteudo">
+        <h2>🎉 Tirou 6 — Jogue de novo!</h2>
+        <p>Se o dado mostrar <span class="destaque">6</span>, você avança 6 casas normalmente e ainda tem direito a <span class="destaque">jogar uma segunda vez</span> na mesma rodada.</p>
+      </div>
+    </div>
+
+    <div class="regra-card">
+      <div class="regra-numero">4</div>
+      <div class="regra-conteudo">
+        <h2>❓ Casas de Pergunta</h2>
+        <p>Ao cair em uma casa de <span class="destaque">Pergunta Fácil</span> ou <span class="destaque">Pergunta Difícil</span>, uma pergunta aparece na tela com 4 alternativas. Você deve escolher a resposta correta.</p>
+      </div>
+    </div>
+
+    <div class="regra-card">
+      <div class="regra-numero">5</div>
+      <div class="regra-conteudo">
+        <h2>❌ Errou a pergunta</h2>
+        <p>Se responder errado, você <span class="destaque">fica uma rodada sem jogar</span>. O jogo passa a vez para o adversário e na próxima rodada você perde automaticamente o turno.</p>
+      </div>
+    </div>
+
+    <div class="regra-card">
+      <div class="regra-numero">6</div>
+      <div class="regra-conteudo">
+        <h2>💀 Casas Armadilha</h2>
+        <p>Algumas casas têm efeitos negativos automáticos, como <span class="destaque">voltar casas</span>. Fique atento ao tabuleiro para evitá-las!</p>
+      </div>
+    </div>
+
+    <div class="regra-card">
+      <div class="regra-numero">7</div>
+      <div class="regra-conteudo">
+        <h2>🏆 Como vencer</h2>
+        <p>Vence o jogador que chegar primeiro à casa <span class="destaque">Treinamento Concluído</span>, no canto superior direito do tabuleiro.</p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

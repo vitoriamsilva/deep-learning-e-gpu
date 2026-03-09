@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPU War</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="/"> Deep learning e GPU</a>
+      <ul class="nav-list">
+        <li><a href="./index.html">Início</a></li>
+        <li><a href="./pagina2.html">Sobre</a></li>
+        <li><a href="./pagina3.html">Regras do jogo</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <div id="painel-jogo">
+    
+    <div class="player-card" id="card-p1">
+      <div class="player-avatar">🤖</div>
+      <div class="player-info">
+        <span class="player-name">Jogador 1</span>
+        <span class="player-pos">Casa: <strong id="pos-p1">Partida</strong></span>
+      </div>
+      <div class="player-turn-badge" id="badge-p1">SUA VEZ</div>
+    </div>
+
+    
+    <div id="dado-container">
+      <div id="dado">
+        <div class="face face-1"><span class="ponto"></span></div>
+        <div class="face face-2"><span class="ponto"></span><span class="ponto"></span></div>
+        <div class="face face-3"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span></div>
+        <div class="face face-4"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span></div>
+        <div class="face face-5"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span></div>
+        <div class="face face-6"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span></div>
+      </div>
+      <button id="btn-dado" onclick="rolarDado()">🎲 Rolar Dado</button>
+      <div id="resultado-dado"></div>
+    </div>
+
+    
+    <div class="player-card" id="card-p2">
+      <div class="player-avatar">👾</div>
+      <div class="player-info">
+        <span class="player-name">Jogador 2</span>
+        <span class="player-pos">Casa: <strong id="pos-p2">Partida</strong></span>
+      </div>
+      <div class="player-turn-badge" id="badge-p2" style="display:none">SUA VEZ</div>
+    </div>
+  </div>
+
+  
+  <div class="gpucontainer">
+    <div id="gpuboard">
+
+      <div id="titulo" class="gpubox title-box">
+        <span class="title-text">⚡ GPU Wars</span>
+      </div>
+
+      
+      <div id="c16" class="gpubox trap row-right first-of-row">
+        <span class="cell-num">16</span>
+        <span class="cell-icon">💀</span>
+        <span class="cell-label trap-label">Armadilha</span>
+        <span class="cell-text">Volte 4 — Vanishing Gradient!</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c17" class="gpubox normal row-right">
+        <span class="cell-num">17</span>
+        <span class="cell-icon">🗂️</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Preparando tensores</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c18" class="gpubox easy row-right">
+        <span class="cell-num">18</span>
+        <span class="cell-icon">❓</span>
+        <span class="cell-label easy-label">Pergunta Fácil</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c19" class="gpubox easy row-right">
+        <span class="cell-num">19</span>
+        <span class="cell-icon">❓</span>
+        <span class="cell-label easy-label">Pergunta Fácil</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c20" class="gpubox easy row-right">
+        <span class="cell-num">20</span>
+        <span class="cell-icon">❓</span>
+        <span class="cell-label easy-label">Pergunta Fácil</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c21" class="gpubox hard row-right">
+        <span class="cell-num">21</span>
+        <span class="cell-icon">🔥</span>
+        <span class="cell-label hard-label">Pergunta Difícil</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c22" class="gpubox hard row-right">
+        <span class="cell-num">22</span>
+        <span class="cell-icon">🔥</span>
+        <span class="cell-label hard-label">Pergunta Difícil</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c-treino" class="gpubox end last-of-row">
+        <span class="cell-icon big-icon">🏆</span>
+        <span class="cell-label end-label">Treinamento Concluído!</span>
+        <span class="cell-text">Estado da Arte!</span>
+        <div class="tokens"></div>
+      </div>
+
+      
+      <div id="c15" class="gpubox normal row-left first-of-row">
+        <span class="cell-num">15</span>
+        <span class="cell-icon">📊</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Normalização de dados</span>
+        <span class="dir-arrow">←</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c14" class="gpubox boost row-left">
+        <span class="cell-num">14</span>
+        <span class="cell-icon">🚀</span>
+        <span class="cell-label boost-label">Bônus</span>
+        <span class="cell-text">Avance 2! Nova Arquitetura!</span>
+        <span class="cell-sub">⚠️ Fique 1 Rodada</span>
+        <span class="dir-arrow">←</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c13" class="gpubox normal row-left">
+        <span class="cell-num">13</span>
+        <span class="cell-icon">🧪</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Testando no conjunto de validação</span>
+        <span class="dir-arrow">←</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c12" class="gpubox hard row-left">
+        <span class="cell-num">12</span>
+        <span class="cell-icon">🔥</span>
+        <span class="cell-label hard-label">Pergunta Difícil</span>
+        <span class="dir-arrow">←</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c11" class="gpubox normal row-left">
+        <span class="cell-num">11</span>
+        <span class="cell-icon">📉</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Verificando a acurácia</span>
+        <span class="dir-arrow">←</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c10" class="gpubox trap row-left">
+        <span class="cell-num">10</span>
+        <span class="cell-icon">🔴</span>
+        <span class="cell-label trap-label">Armadilha</span>
+        <span class="cell-text">Volte 2 — Gargalo na GPU!</span>
+        <span class="dir-arrow">←</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c9" class="gpubox normal row-left">
+        <span class="cell-num">9</span>
+        <span class="cell-icon">✅</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Deploy em produção!</span>
+        <span class="dir-arrow">←</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c8" class="gpubox normal row-left last-of-row">
+        <span class="cell-num">8</span>
+        <span class="cell-icon">📈</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Normalização de dados</span>
+        <span class="dir-arrow">↑</span>
+        <div class="tokens"></div>
+      </div>
+
+      
+      <div id="cs" class="gpubox start row-right first-of-row">
+        <span class="cell-icon big-icon">🚀</span>
+        <span class="cell-label start-label">Partida!</span>
+        <span class="cell-text">Seus dados estão prontos!</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c1" class="gpubox normal row-right">
+        <span class="cell-num">1</span>
+        <span class="cell-icon">🖥️</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Preparando tensores</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c2" class="gpubox easy row-right">
+        <span class="cell-num">2</span>
+        <span class="cell-icon">❓</span>
+        <span class="cell-label easy-label">Pergunta Fácil</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c3" class="gpubox special row-right">
+        <span class="cell-num">3</span>
+        <span class="cell-icon">⚙️</span>
+        <span class="cell-label special-label">Especial</span>
+        <span class="cell-text">Ajustando hiperparâmetros</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c4" class="gpubox hard row-right">
+        <span class="cell-num">4</span>
+        <span class="cell-icon">🔥</span>
+        <span class="cell-label hard-label">Pergunta Difícil</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c5" class="gpubox normal row-right">
+        <span class="cell-num">5</span>
+        <span class="cell-icon">📊</span>
+        <span class="cell-label normal-label">Normal</span>
+        <span class="cell-text">Normalização de dados</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c6" class="gpubox trap row-right">
+        <span class="cell-num">6</span>
+        <span class="cell-icon">💥</span>
+        <span class="cell-label trap-label">Armadilha</span>
+        <span class="cell-text">Volte 3 — Exploding Gradient!</span>
+        <span class="dir-arrow">→</span>
+        <div class="tokens"></div>
+      </div>
+      <div id="c7" class="gpubox trap row-right last-of-row">
+        <span class="cell-num">7</span>
+        <span class="cell-icon">⬆️</span>
+        <span class="cell-label trap-label">Armadilha</span>
+        <span class="cell-text">GPU sem memória!</span>
+        <span class="dir-arrow">↑</span>
+        <div class="tokens"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <div class="modal-tipo" id="modal-tipo"></div>
+      <h2 id="modal-pergunta"></h2>
+      <div id="modal-opcoes" class="modal-opcoes"></div>
+      <div id="modal-feedback" class="modal-feedback"></div>
+      <button id="modal-btn" onclick="fecharModal()" style="display:none">Continuar →</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
